@@ -23,7 +23,7 @@ class Program
         };
         var outputArgument = new Argument<string>("output")
         {
-            Description = "Путь для сохранения PNG."
+            Description = "Путь для сохранения картинки"
         };
 
         var fontOption = new Option<string>("--font")
