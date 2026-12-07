@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "TagsCloudConsoleVisualizator": {
+      "commandName": "Project",
+      "commandLineArgs": "\"C:\\Users\\ruslan\\Desktop\\input.txt\" \"C:\\Users\\ruslan\\Desktop\"\r\n--textcolor \"Red\" --width 300 --height 300 --bgcolor \"Black\"\r\n--outputformat \"jpg\" --outputfilename \"qwe\"\r\n--minfontsize 20 --maxfontsize 10"
+    }
+  }
+}
