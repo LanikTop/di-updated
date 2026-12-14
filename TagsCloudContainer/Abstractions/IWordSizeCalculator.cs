@@ -1,5 +1,4 @@
-﻿using System.Drawing;
-using TagsCloudContainer.Models;
+﻿using TagsCloudContainer.Models;
 
 namespace TagsCloudContainer.Abstractions;
 

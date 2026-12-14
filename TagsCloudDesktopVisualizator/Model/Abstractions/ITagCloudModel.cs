@@ -1,8 +1,8 @@
 ﻿using TagsCloudContainer.Models;
 
-namespace TagsCloudDesktopVisualizator.Abstractions;
+namespace TagsCloudDesktopVisualizator.Model.Abstractions;
 
-public interface ICloudGenerationService
+public interface ITagCloudModel
 {
     public Bitmap GenerateTagCloud(TagCloudSettings settings, string inputPath);
 }

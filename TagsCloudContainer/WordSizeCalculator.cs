@@ -13,7 +13,8 @@ public class WordSizeCalculator : IWordSizeCalculator
     public SizedWord[] CalculateWordsSizes(FontSizedWord[] fontSizedWords, string fontFamily)
     {
         var sizedWords = new SizedWord[fontSizedWords.Length];
-        var graphics = Graphics.FromImage(new Bitmap(1, 1));
+        using var bitmap = new Bitmap(1, 1);
+        using var graphics = Graphics.FromImage(bitmap);
         var fonts = new Dictionary<(string, float), Font>();
         for (var i = 0; i < fontSizedWords.Length; i++)
         {

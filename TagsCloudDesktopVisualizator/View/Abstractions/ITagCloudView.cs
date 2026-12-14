@@ -1,8 +1,8 @@
 ﻿using System.Drawing.Imaging;
 
-namespace TagsCloudDesktopVisualizator.Abstractions;
+namespace TagsCloudDesktopVisualizator.View.Abstractions;
 
-public interface ICloudGeneratorView
+public interface ITagCloudView
 {
     event EventHandler? InputFileRequested;
     event EventHandler? GenerateRequested;

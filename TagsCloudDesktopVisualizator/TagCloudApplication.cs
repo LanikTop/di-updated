@@ -1,13 +1,14 @@
-using TagsCloudDesktopVisualizator.Abstractions;
+using TagsCloudDesktopVisualizator.Controller.Abstractions;
+using TagsCloudDesktopVisualizator.View.Abstractions;
 
 namespace TagsCloudDesktopVisualizator;
 
-public sealed class WinFormsApplication
+public sealed class TagCloudApplication
 {
     private readonly Form _mainForm;
-    private readonly ICloudGeneratorController _controller;
+    private readonly ITagCloudController _controller;
 
-    public WinFormsApplication(ICloudGeneratorView view, ICloudGeneratorController controller)
+    public TagCloudApplication(ITagCloudView view, ITagCloudController controller)
     {
         _mainForm = view as Form
             ?? throw new InvalidOperationException("Представление должно быть WinForms-формой.");

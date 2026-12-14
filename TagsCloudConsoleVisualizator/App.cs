@@ -5,37 +5,31 @@ namespace TagsCloudConsoleVisualizator;
 
 public class App
 {
-    private readonly IFileReader _fileReader;
-    private readonly IFileParser _fileParser;
-    private readonly IWordsHandler _wordsHandler;
-    private readonly IFontSizeCalculator _fontSizeCalculator;
-    private readonly IWordSizeCalculator _wordSizeCalculator;
-    private readonly IWordPlacer _wordPlacer;
-    private readonly ITagCloudSaver _tagCloudSaver;
+    private readonly IFileService _fileService;
+    private readonly ITagCloudService _tagCloudService;
+    private readonly ITagCloudSavingService _tagCloudSavingService;
 
-    public App(IFileReader fileReader, IFileParser fileParser, IWordsHandler wordsHandler,
-        IFontSizeCalculator fontSizeCalculator, IWordSizeCalculator wordSizeCalculator, IWordPlacer wordPlacer,
-        ITagCloudSaver tagCloudSaver)
+    public App(IFileService fileService, ITagCloudService tagCloudService, ITagCloudSavingService tagCloudSavingService)
     {
-        _fileReader = fileReader;
-        _fileParser = fileParser;
-        _wordsHandler = wordsHandler;
-        _fontSizeCalculator = fontSizeCalculator;
-        _wordSizeCalculator = wordSizeCalculator;
-        _wordPlacer = wordPlacer;
-        _tagCloudSaver = tagCloudSaver;
+        _fileService = fileService;
+        _tagCloudService = tagCloudService;
+        _tagCloudSavingService = tagCloudSavingService;
     }
 
     public void Run(string input, string output, TagCloudSettings settings)
     {
-        var file = _fileReader.ReadFile(input);
-        var words = _fileParser.ParseFileWithWords(file);
-        var wordsDictionary = _wordsHandler.HandleWordsToDictionary(words);
-        var fontSizedWords = _fontSizeCalculator.CalculateWordsFonts(wordsDictionary, settings.MinFontSize, settings.MaxFontSize);
-        var sizedWords = _wordSizeCalculator.CalculateWordsSizes(fontSizedWords, settings.FontFamily);
-        var rectangledWords = _wordPlacer.PlaceWords(sizedWords, settings.ImageWidth, settings.ImageHeight,
-            settings.SpiralStep, settings.RadiusOffset, settings.Indent);
-        _tagCloudSaver.Save(rectangledWords, settings.FontFamily, output, settings.OutputFileName, settings.ImageFormat, settings.ImageWidth,
-            settings.ImageHeight, settings.BackgroundColor, settings.TextColor);
+        var words = _fileService.GetFileWords(input);
+        var rectangledWords = _tagCloudService.GetTagCloudWordRectangles(words, settings);
+        _tagCloudSavingService.Save(rectangledWords, new TagCloudSaverSettings
+        {
+            FontFamily = settings.FontFamily,
+            OutputFileName = settings.OutputFileName,
+            ImageFormat = settings.ImageFormat,
+            ImageWidth = settings.ImageWidth,
+            ImageHeight = settings.ImageHeight,
+            TextColor = settings.TextColor,
+            BackgroundColor = settings.BackgroundColor,
+            OutputFilePath = output
+        });
     }
 }

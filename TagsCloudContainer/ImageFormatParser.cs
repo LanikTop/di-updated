@@ -4,7 +4,7 @@ using System.Runtime.Versioning;
 namespace TagsCloudContainer;
 
 [SupportedOSPlatform("windows")]
-public class ImageFormatParser
+public static class ImageFormatParser
 {
     private static readonly Dictionary<string, ImageFormat> Formats = new(StringComparer.OrdinalIgnoreCase)
     {

@@ -1,5 +1,4 @@
 ﻿using System.Drawing;
-using System.Drawing.Imaging;
 using System.Runtime.Versioning;
 using TagsCloudContainer.Abstractions;
 using TagsCloudContainer.Models;
@@ -11,19 +10,23 @@ public class TagCloudSaver : ITagCloudSaver
     private static readonly StringFormat TypographicFormat = (StringFormat)StringFormat.GenericTypographic.Clone();
 
     [SupportedOSPlatform("windows")]
-    public void Save(RectangledWord[] tagCloud, string fontFamily, string outputPath, string name, ImageFormat format, int width, int height, Color bgColor, Color textColor)
+    public void Save(RectangledWord[] tagCloud, TagCloudSaverSettings settings)
     {
-        using var bitmap = Render(tagCloud, fontFamily, width, height, bgColor, textColor);
-        bitmap.Save(Path.Combine(outputPath, name + "." + format.ToString().ToLower()), format);
+        var outputFilePath = Path.Combine(settings.OutputFilePath, settings.OutputFileName + "." + settings.ImageFormat.ToString().ToLower());
+        var outputDirectory = Path.GetDirectoryName(Path.GetFullPath(outputFilePath));
+        Directory.CreateDirectory(outputDirectory!);
+
+        using var bitmap = Render(tagCloud, settings);
+        bitmap.Save(outputFilePath, settings.ImageFormat);
     }
 
     [SupportedOSPlatform("windows")]
-    public Bitmap Render(RectangledWord[] tagCloud, string fontFamily, int width, int height, Color bgColor, Color textColor)
+    public Bitmap Render(RectangledWord[] tagCloud, TagCloudSaverSettings settings)
     {
-        var bitmap = new Bitmap(width, height);
+        var bitmap = new Bitmap(settings.ImageWidth, settings.ImageHeight);
         using var graphics = Graphics.FromImage(bitmap);
-        using var textBrush = new SolidBrush(textColor);
-        graphics.Clear(bgColor);
+        using var textBrush = new SolidBrush(settings.TextColor);
+        graphics.Clear(settings.BackgroundColor);
         foreach (var tag in tagCloud)
         {
             if (tag.Rectangle.Width >= 2 && tag.Rectangle.Height >= 2)
@@ -34,7 +37,7 @@ public class TagCloudSaver : ITagCloudSaver
             {
                 graphics.FillRectangle(Brushes.Black, tag.Rectangle.X, tag.Rectangle.Y, tag.Rectangle.Width, tag.Rectangle.Height);
             }
-            using var font = new Font(fontFamily, tag.FontSize, GraphicsUnit.Pixel);
+            using var font = new Font(settings.FontFamily, tag.FontSize, GraphicsUnit.Pixel);
             graphics.DrawString(tag.Word, font, textBrush, tag.Rectangle, TypographicFormat);
         }
 

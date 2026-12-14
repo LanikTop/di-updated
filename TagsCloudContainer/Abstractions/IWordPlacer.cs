@@ -4,5 +4,5 @@ namespace TagsCloudContainer.Abstractions;
 
 public interface IWordPlacer
 {
-    public RectangledWord[] PlaceWords(SizedWord[] words, int imageWidth, int imageHeight, double spiralStep, double radiusOffset, int indent);
+    public RectangledWord[] PlaceWords(SizedWord[] words, CircularCloudLayouterSettings circularCloudLayouterSettings);
 }

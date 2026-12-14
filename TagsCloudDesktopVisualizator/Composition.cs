@@ -1,27 +1,22 @@
 ﻿using Pure.DI;
 using System.Diagnostics;
 using TagsCloudContainer;
-using TagsCloudContainer.Abstractions;
-using TagsCloudContainer.FileReaders;
-using TagsCloudDesktopVisualizator.Abstractions;
+using TagsCloudDesktopVisualizator.Controller;
+using TagsCloudDesktopVisualizator.Controller.Abstractions;
+using TagsCloudDesktopVisualizator.Model;
+using TagsCloudDesktopVisualizator.Model.Abstractions;
+using TagsCloudDesktopVisualizator.View;
+using TagsCloudDesktopVisualizator.View.Abstractions;
 
 namespace TagsCloudDesktopVisualizator;
 
-partial class Composition : IDisposable
+partial class Composition : CompositionBase
 {
     [Conditional("DI")]
     static void Setup() => DI.Setup(nameof(Composition))
-        .Bind<IFileReader>().To<FileReader>()
-        .Bind<IFileParser>(Tag.Unique).To<TxtFileParser, WordFileParser>()
-        .Bind<IFileParser>().To<CompositeFileParser>()
-        .Bind<IWordsHandler>().To<WordsHandler>()
-        .Bind<IFontSizeCalculator>().To<FontSizeCalculator>()
-        .Bind<IWordSizeCalculator>().To<WordSizeCalculator>()
-        .Bind<IWordPlacer>().To<WordPlacer>()
-        .Bind<ICircularCloudLayouterFactory>().To<CircularCloudLayouterFactory>()
-        .Bind<ITagCloudSaver>().To<TagCloudSaver>()
-        .Bind<ICloudGeneratorView>().As(Lifetime.Singleton).To<Form1>()
-        .Bind<ICloudGeneratorController>().To<CloudGeneratorController>()
-        .Bind<ICloudGenerationService>().To<CloudGenerationService>()
-        .Root<WinFormsApplication>("App");
+        .DependsOn("TagsCloudContainer.CompositionBase")
+        .Bind<ITagCloudView>().As(Lifetime.Singleton).To<Form1>()
+        .Bind<ITagCloudController>().To<TagCloudController>()
+        .Bind<ITagCloudModel>().To<TagCloudModel>()
+        .Root<TagCloudApplication>("App");
 }

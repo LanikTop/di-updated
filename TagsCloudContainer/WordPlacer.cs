@@ -12,10 +12,10 @@ public class WordPlacer : IWordPlacer
         _circularCloudLayouterFactory = circularCloudLayouterFactory;
     }
 
-    public RectangledWord[] PlaceWords(SizedWord[] words, int imageWidth, int imageHeight, double spiralStep, double radiusOffset, int indent)
+    public RectangledWord[] PlaceWords(SizedWord[] words, CircularCloudLayouterSettings circularCloudLayouterSettings)
     {
         var rectangledWords = new RectangledWord[words.Length];
-        var circularCloudLayouter = _circularCloudLayouterFactory.CreateNewLayouter(imageWidth, imageHeight, spiralStep, radiusOffset, indent);
+        var circularCloudLayouter = _circularCloudLayouterFactory.CreateNewLayouter(circularCloudLayouterSettings);
 
         for (var i = 0; i < words.Length; i++)
         {

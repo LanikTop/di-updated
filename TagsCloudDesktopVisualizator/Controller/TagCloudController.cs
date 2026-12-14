@@ -1,18 +1,20 @@
 using TagsCloudContainer.Models;
-using TagsCloudDesktopVisualizator.Abstractions;
+using TagsCloudDesktopVisualizator.Controller.Abstractions;
+using TagsCloudDesktopVisualizator.Model.Abstractions;
+using TagsCloudDesktopVisualizator.View.Abstractions;
 
-namespace TagsCloudDesktopVisualizator;
+namespace TagsCloudDesktopVisualizator.Controller;
 
 
-public sealed class CloudGeneratorController : ICloudGeneratorController
+public sealed class TagCloudController : ITagCloudController
 {
-    private readonly ICloudGenerationService _service;
-    private ICloudGeneratorView _view;
+    private readonly ITagCloudModel _model;
+    private ITagCloudView _view;
     private Bitmap? _preview;
 
-    public CloudGeneratorController(ICloudGenerationService service, ICloudGeneratorView view)
+    public TagCloudController(ITagCloudModel model, ITagCloudView view)
     {
-        _service = service;
+        _model = model;
         _view = view;
         view.InputFileRequested += OnInputFileRequested;
         view.GenerateRequested += OnGenerateRequested;
@@ -57,12 +59,18 @@ public sealed class CloudGeneratorController : ICloudGeneratorController
             return;
         }
 
+        if (_view.MinFontSize <= 0 || _view.MaxFontSize  <= 0 || _view.MinFontSize > _view.MaxFontSize)
+        {
+            _view.ShowError("Некоректный размер шрифтов");
+            return;
+        }
+
         try
         {
             var settings = CreateTagCloudSettings();
             _view.SetProcessing(true, "Обработка файла...");
 
-            var preview = await Task.Run(() => _service.GenerateTagCloud(settings, inputPath));
+            var preview = await Task.Run(() => _model.GenerateTagCloud(settings, inputPath));
             _preview?.Dispose();
             _preview = preview;
             _view.ShowPreview(_preview);

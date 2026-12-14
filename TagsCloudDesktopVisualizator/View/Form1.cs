@@ -1,10 +1,10 @@
 using System.Drawing.Imaging;
 using TagsCloudContainer;
-using TagsCloudDesktopVisualizator.Abstractions;
+using TagsCloudDesktopVisualizator.View.Abstractions;
 
-namespace TagsCloudDesktopVisualizator;
+namespace TagsCloudDesktopVisualizator.View;
 
-public sealed class Form1 : Form, ICloudGeneratorView
+public sealed class Form1 : Form, ITagCloudView
 {
     private readonly TextBox _inputFileTextBox = new();
     private readonly Button _browseInputButton = new();

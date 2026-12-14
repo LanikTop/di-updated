@@ -1,24 +1,20 @@
-﻿using System;
-using TagsCloudContainer.Abstractions;
+﻿using TagsCloudContainer.Abstractions;
 
 namespace TagsCloudContainer.FileReaders;
 
 public class TxtFileParser : IFileParser
 {
-    private static readonly HashSet<string> SupportedFileTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".txt" };
+    private static readonly HashSet<string> SupportedTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".txt" };
 
-    public bool CanParse(FileStream filePath)
-    {
-        return SupportedFileTypes.Contains(Path.GetExtension(filePath.Name));
-    }
+    public IReadOnlySet<string> SupportedFileTypes => SupportedTypes;
 
-    public string[] ParseFileWithWords(FileStream fileStream)
+    public string[] ParseFileWithWords(string filePath)
     {
-        using var reader = new StreamReader(fileStream);
+        using var reader = new StreamReader(filePath);
         var words = new List<string>();
         string? line;
         while ((line = reader.ReadLine()) is not null)
-            words.Add(line.Trim().ToLowerInvariant());
+            words.Add(line.Trim());
 
         return words.ToArray();
     }

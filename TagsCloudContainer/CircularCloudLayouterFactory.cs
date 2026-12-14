@@ -1,13 +1,14 @@
 ﻿using System.Drawing;
 using TagsCloudContainer.Abstractions;
+using TagsCloudContainer.Models;
 
 namespace TagsCloudContainer;
 
 public class CircularCloudLayouterFactory : ICircularCloudLayouterFactory
 {
-    public ICircularCloudLayouter CreateNewLayouter(int imageWidth, int imageHeight, double spiralStep, double radiusOffset, int indent)
+    public ICircularCloudLayouter CreateNewLayouter(CircularCloudLayouterSettings circularCloudLayouterSettings)
     {
-        return new CircularCloudLayouter(new Point(imageWidth / 2, imageHeight / 2),
-            spiralStep, radiusOffset, indent);
+        return new CircularCloudLayouter(new Point(circularCloudLayouterSettings.ImageWidth / 2, circularCloudLayouterSettings.ImageHeight / 2),
+            circularCloudLayouterSettings.SpiralStep, circularCloudLayouterSettings.RadiusOffset, circularCloudLayouterSettings.Indent);
     }
 }

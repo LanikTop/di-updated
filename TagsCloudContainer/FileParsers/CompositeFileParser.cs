@@ -4,21 +4,39 @@ namespace TagsCloudContainer.FileReaders;
 
 public class CompositeFileParser : IFileParser
 {
-    private readonly IReadOnlyList<IFileParser> _readers;
+    private readonly IReadOnlyDictionary<string, IFileParser> _parsersByExtension;
+    public IReadOnlySet<string> SupportedFileTypes =>
+        _parsersByExtension.Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-    public CompositeFileParser(IEnumerable<IFileParser> readers)
+    public CompositeFileParser(IEnumerable<IFileParser> parsers)
     {
-        _readers = readers.ToList();
-    }
-    public bool CanParse(FileStream filePath)
-    {
-        return _readers.Any(r => r.CanParse(filePath));
+        var newParsersByExtension = new Dictionary<string, IFileParser>(StringComparer.OrdinalIgnoreCase);
+        foreach (var parser in parsers)
+        {
+            foreach (var extension in parser.SupportedFileTypes)
+            {
+                newParsersByExtension[extension] = parser;
+            }
+        }
+        _parsersByExtension = newParsersByExtension;
     }
 
-    public string[] ParseFileWithWords(FileStream filePath)
+    public string[] ParseFileWithWords(string filePath)
     {
-        var reader = _readers.FirstOrDefault(r => r.CanParse(filePath))
-            ?? throw new NotSupportedException($"Нет парсера для {Path.GetExtension(filePath.Name)} файлов");
-        return reader.ParseFileWithWords(filePath);
+        if (string.IsNullOrWhiteSpace(filePath))
+        {
+            throw new ArgumentException("Путь к файлу не может быть пустым.");
+        }
+
+        var extension = Path.GetExtension(filePath);
+        if (!_parsersByExtension.TryGetValue(extension, out var parser))
+            throw new NotSupportedException($"Нет парсера для {extension} файлов");
+
+        if (!File.Exists(filePath))
+            throw new FileNotFoundException($"Файл не найден: {filePath}");
+
+        return parser.ParseFileWithWords(filePath)
+            .Select(word => word.ToLowerInvariant())
+            .ToArray();
     }
 }

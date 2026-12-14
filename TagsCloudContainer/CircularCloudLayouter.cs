@@ -12,10 +12,6 @@ public class CircularCloudLayouter : ICircularCloudLayouter
     private readonly int indent;
     private double spiralShift;
 
-    public Point Center => center;
-    public IReadOnlyList<Rectangle> CloudRectangles => cloudRectangles.AsReadOnly();
-    public int Indent => indent;
-
     /// <summary>
     /// <param name="center">Coordinates of the tag cloud center</param>
     /// <param name="spiralStep">The step of the spiral along which the tags will be placed</param>
