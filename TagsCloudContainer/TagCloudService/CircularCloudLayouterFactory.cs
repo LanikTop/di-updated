@@ -1,8 +1,8 @@
 ﻿using System.Drawing;
-using TagsCloudContainer.Abstractions;
+using TagsCloudContainer.TagCloudService.Abstractions;
 using TagsCloudContainer.Models;
 
-namespace TagsCloudContainer;
+namespace TagsCloudContainer.TagCloudService;
 
 public class CircularCloudLayouterFactory : ICircularCloudLayouterFactory
 {

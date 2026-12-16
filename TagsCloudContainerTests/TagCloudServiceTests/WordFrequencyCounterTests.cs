@@ -1,5 +1,5 @@
 ﻿using FluentAssertions;
-using TagsCloudContainer;
+using TagsCloudContainer.TagCloudService;
 
 namespace TagsCloudContainerTests.TagCloudServiceTests;
 

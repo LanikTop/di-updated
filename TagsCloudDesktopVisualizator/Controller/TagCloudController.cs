@@ -1,12 +1,11 @@
 using TagsCloudContainer.Models;
-using TagsCloudDesktopVisualizator.Controller.Abstractions;
 using TagsCloudDesktopVisualizator.Model.Abstractions;
 using TagsCloudDesktopVisualizator.View.Abstractions;
 
 namespace TagsCloudDesktopVisualizator.Controller;
 
 
-public sealed class TagCloudController : ITagCloudController
+public sealed class TagCloudController
 {
     private readonly ITagCloudModel _model;
     private ITagCloudView _view;

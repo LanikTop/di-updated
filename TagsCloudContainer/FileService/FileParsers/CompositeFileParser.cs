@@ -1,6 +1,6 @@
-﻿using TagsCloudContainer.Abstractions;
+﻿using TagsCloudContainer.FileService.Abstractions;
 
-namespace TagsCloudContainer.FileReaders;
+namespace TagsCloudContainer.FileService.FileParsers;
 
 public class CompositeFileParser : IFileParser
 {
@@ -35,8 +35,6 @@ public class CompositeFileParser : IFileParser
         if (!File.Exists(filePath))
             throw new FileNotFoundException($"Файл не найден: {filePath}");
 
-        return parser.ParseFileWithWords(filePath)
-            .Select(word => word.ToLowerInvariant())
-            .ToArray();
+        return parser.ParseFileWithWords(filePath);
     }
 }

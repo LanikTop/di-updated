@@ -2,7 +2,6 @@
 using System.Diagnostics;
 using TagsCloudContainer;
 using TagsCloudDesktopVisualizator.Controller;
-using TagsCloudDesktopVisualizator.Controller.Abstractions;
 using TagsCloudDesktopVisualizator.Model;
 using TagsCloudDesktopVisualizator.Model.Abstractions;
 using TagsCloudDesktopVisualizator.View;
@@ -16,7 +15,7 @@ partial class Composition : CompositionBase
     static void Setup() => DI.Setup(nameof(Composition))
         .DependsOn("TagsCloudContainer.CompositionBase")
         .Bind<ITagCloudView>().As(Lifetime.Singleton).To<Form1>()
-        .Bind<ITagCloudController>().To<TagCloudController>()
+        .Bind<TagCloudController>().To<TagCloudController>()
         .Bind<ITagCloudModel>().To<TagCloudModel>()
         .Root<TagCloudApplication>("App");
 }

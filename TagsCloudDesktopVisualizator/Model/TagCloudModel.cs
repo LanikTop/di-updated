@@ -1,5 +1,7 @@
-using TagsCloudContainer.Abstractions;
+using TagsCloudContainer.FileService.Abstractions;
 using TagsCloudContainer.Models;
+using TagsCloudContainer.TagCloudSavingService.Abstractions;
+using TagsCloudContainer.TagCloudService.Abstractions;
 using TagsCloudDesktopVisualizator.Model.Abstractions;
 
 namespace TagsCloudDesktopVisualizator.Model;

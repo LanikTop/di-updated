@@ -1,7 +1,7 @@
-﻿using TagsCloudContainer.Abstractions;
-using TagsCloudContainer.Models;
+﻿using TagsCloudContainer.Models;
+using TagsCloudContainer.TagCloudService.Abstractions;
 
-namespace TagsCloudContainer.Services;
+namespace TagsCloudContainer.TagCloudService;
 
 public class TagCloudService : ITagCloudService
 {

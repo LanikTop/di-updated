@@ -1,6 +1,6 @@
-﻿using TagsCloudContainer.Abstractions;
+﻿using TagsCloudContainer.FileService.Abstractions;
 
-namespace TagsCloudContainer.Services;
+namespace TagsCloudContainer.FileService;
 
 public class FileService : IFileService
 {
@@ -14,6 +14,8 @@ public class FileService : IFileService
     public string[] GetFileWords(string inputFile)
     {
         var words = _fileParser.ParseFileWithWords(inputFile);
-        return words;
+        return words
+            .Select(word => word.ToLowerInvariant())
+            .ToArray();
     }
 }

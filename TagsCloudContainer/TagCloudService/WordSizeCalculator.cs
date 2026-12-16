@@ -1,9 +1,9 @@
 ﻿using System.Drawing;
 using System.Runtime.Versioning;
-using TagsCloudContainer.Abstractions;
+using TagsCloudContainer.TagCloudService.Abstractions;
 using TagsCloudContainer.Models;
 
-namespace TagsCloudContainer;
+namespace TagsCloudContainer.TagCloudService;
 
 public class WordSizeCalculator : IWordSizeCalculator
 {

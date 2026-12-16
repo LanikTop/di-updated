@@ -1,7 +1,7 @@
 ﻿using Nestor;
-using TagsCloudContainer.Abstractions;
+using TagsCloudContainer.TagCloudService.Abstractions;
 
-namespace TagsCloudContainer;
+namespace TagsCloudContainer.TagCloudService;
 
 public class WordFrequencyCounter : IWordFrequencyCounter
 {

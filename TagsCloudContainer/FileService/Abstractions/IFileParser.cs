@@ -1,4 +1,4 @@
-﻿namespace TagsCloudContainer.Abstractions;
+﻿namespace TagsCloudContainer.FileService.Abstractions;
 
 public interface IFileParser
 {

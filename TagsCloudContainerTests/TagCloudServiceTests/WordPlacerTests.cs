@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
 using System.Drawing;
-using TagsCloudContainer;
 using TagsCloudContainer.Models;
+using TagsCloudContainer.TagCloudService;
 
 namespace TagsCloudContainerTests.TagCloudServiceTests;
 

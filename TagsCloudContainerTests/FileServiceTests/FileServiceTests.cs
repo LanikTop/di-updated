@@ -1,7 +1,9 @@
-﻿using FluentAssertions;
-using TagsCloudContainer.FileReaders;
-using TagsCloudContainer.Services;
-using Xceed.Words.NET;
+﻿using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Wordprocessing;
+using FluentAssertions;
+using TagsCloudContainer.FileService;
+using TagsCloudContainer.FileService.FileParsers;
 
 namespace TagsCloudContainerTests.FileServiceTests;
 
@@ -27,32 +29,46 @@ public class FileServiceTests
             Directory.Delete(_testFileDir, true);
     }
 
-    private void CreateTestFileWithContent(string fileName, string[] contentWords)
+    [TearDown]
+
+    public void TearDown()
     {
-        var testFilePath = Path.Combine(_testFileDir, fileName);
+        if (File.Exists(Path.Combine(_testFileDir, "input.txt")))
+            File.Delete(Path.Combine(_testFileDir, "input.txt"));
+        if (File.Exists(Path.Combine(_testFileDir, "input.docx")))
+            File.Delete(Path.Combine(_testFileDir, "input.docx"));
+    }
+
+    private void CreateTxtTestFileWithContent(string[] contentWords)
+    {
+        var testFilePath = Path.Combine(_testFileDir, "input.txt");
         File.WriteAllText(testFilePath, string.Join(Environment.NewLine, contentWords));
     }
 
-    private void CreateDocxWithDocX(string fileName, string[] words)
+    private void CreateDocxTestFileWithContent(string[] words)
     {
-        var testFilePath = Path.Combine(_testFileDir, fileName);
-        using (var doc = DocX.Create(testFilePath))
+        var testFilePath = Path.Combine(_testFileDir, "input.docx");
+        using var wordDocument = WordprocessingDocument.Create(testFilePath, WordprocessingDocumentType.Document);
+        var mainPart = wordDocument.AddMainDocumentPart();
+        mainPart.Document = new Document();
+        var body = mainPart.Document.AppendChild(new Body());
+        foreach (string word in words)
         {
-            foreach (var word in words)
-            {
-                doc.InsertParagraph(word);
-            }
-            doc.Save();
+            Paragraph para = body.AppendChild(new Paragraph());
+            Run run = para.AppendChild(new Run());
+            run.AppendChild(new Text(word ?? string.Empty));
         }
+        mainPart.Document.Save();
     }
 
     [Test]
     public void GetFileWords_ReturnsExpectedLowerWords()
     {
         var inputWords = new[] { "cloud", "tags", "контур", "пельмешки" };
-        CreateTestFileWithContent("input.txt", inputWords);
-
+        CreateTxtTestFileWithContent(inputWords);
+        CreateDocxTestFileWithContent(inputWords);
         _fileService.GetFileWords("TestFiles/input.txt").Should().BeEquivalentTo(inputWords);
+        _fileService.GetFileWords("TestFiles/input.docx").Should().BeEquivalentTo(inputWords);
     }
 
     [Test]
@@ -60,33 +76,27 @@ public class FileServiceTests
     {
         var inputWords = new[] { "CloUd", "TAAAAGS", "контур", "пельМЕшки", "ABcАбв" };
         var expectedWords = new[] { "cloud", "taaaags", "контур", "пельмешки", "abcабв" };
-        CreateTestFileWithContent("input.txt", inputWords);
-
+        CreateTxtTestFileWithContent(inputWords);
+        CreateDocxTestFileWithContent(inputWords);
         _fileService.GetFileWords("TestFiles/input.txt").Should().BeEquivalentTo(expectedWords);
+        _fileService.GetFileWords("TestFiles/input.docx").Should().BeEquivalentTo(expectedWords);
     }
 
     [Test]
     public void GetFileWords_WhenFileDoesNotExist_ThrowsException()
     {
-        Action act = () => _fileService.GetFileWords("input.txt");
-
-        act.Should().Throw<FileNotFoundException>();
+        Action txtAct = () => _fileService.GetFileWords("input.txt");
+        Action docxAct = () => _fileService.GetFileWords("input.docx");
+        txtAct.Should().Throw<FileNotFoundException>();
+        docxAct.Should().Throw<FileNotFoundException>();
     }
 
     [Test]
     public void GetFileWords_WhenFileIsEmpty_ReturnsEmptyArray()
     {
-        CreateTestFileWithContent("input.txt", []);
-
+        CreateTxtTestFileWithContent(Array.Empty<string>());
+        CreateDocxTestFileWithContent(Array.Empty<string>());
         _fileService.GetFileWords("TestFiles/input.txt").Should().BeEmpty();
-    }
-
-    [Test]
-    public void GetFileWords_WhenDocsFile_ReturnsExpectedLowerWords()
-    {
-        var inputWords = new[] { "clOud", "tags", "коНтур", "пельмешКИИИи" };
-        var expectedWords = new[] { "cloud", "tags", "контур", "пельмешкииии" };
-        CreateDocxWithDocX("input.docx", inputWords);
-        _fileService.GetFileWords("TestFiles/input.docx").Should().BeEquivalentTo(expectedWords);
+        _fileService.GetFileWords("TestFiles/input.docx").Should().BeEmpty();
     }
 }

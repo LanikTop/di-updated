@@ -1,4 +1,4 @@
-using TagsCloudDesktopVisualizator.Controller.Abstractions;
+using TagsCloudDesktopVisualizator.Controller;
 using TagsCloudDesktopVisualizator.View.Abstractions;
 
 namespace TagsCloudDesktopVisualizator;
@@ -6,9 +6,9 @@ namespace TagsCloudDesktopVisualizator;
 public sealed class TagCloudApplication
 {
     private readonly Form _mainForm;
-    private readonly ITagCloudController _controller;
+    private readonly TagCloudController _controller;
 
-    public TagCloudApplication(ITagCloudView view, ITagCloudController controller)
+    public TagCloudApplication(ITagCloudView view, TagCloudController controller)
     {
         _mainForm = view as Form
             ?? throw new InvalidOperationException("Представление должно быть WinForms-формой.");

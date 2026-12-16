@@ -1,6 +1,6 @@
-﻿using TagsCloudContainer.Abstractions;
+﻿using TagsCloudContainer.FileService.Abstractions;
 
-namespace TagsCloudContainer.FileReaders;
+namespace TagsCloudContainer.FileService.FileParsers;
 
 public class TxtFileParser : IFileParser
 {

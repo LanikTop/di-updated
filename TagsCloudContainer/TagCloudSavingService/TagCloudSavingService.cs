@@ -1,8 +1,8 @@
 ﻿using System.Drawing;
-using TagsCloudContainer.Abstractions;
 using TagsCloudContainer.Models;
+using TagsCloudContainer.TagCloudSavingService.Abstractions;
 
-namespace TagsCloudContainer.Services;
+namespace TagsCloudContainer.TagCloudSavingService;
 
 public class TagCloudSavingService : ITagCloudSavingService
 {

@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace TagsCloudContainer.Abstractions;
+namespace TagsCloudContainer.TagCloudService.Abstractions;
 
 public interface ICircularCloudLayouter
 {

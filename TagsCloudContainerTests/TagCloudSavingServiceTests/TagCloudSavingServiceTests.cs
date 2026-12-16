@@ -1,9 +1,8 @@
 using System.Drawing;
 using System.Drawing.Imaging;
 using FluentAssertions;
-using TagsCloudContainer;
 using TagsCloudContainer.Models;
-using TagsCloudContainer.Services;
+using TagsCloudContainer.TagCloudSavingService;
 
 namespace TagsCloudContainerTests.TagCloudSavingServiceTests;
 

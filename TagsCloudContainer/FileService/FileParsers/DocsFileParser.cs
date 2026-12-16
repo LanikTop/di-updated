@@ -1,8 +1,8 @@
 ﻿using System.IO.Compression;
 using System.Xml.Linq;
-using TagsCloudContainer.Abstractions;
+using TagsCloudContainer.FileService.Abstractions;
 
-namespace TagsCloudContainer.FileReaders;
+namespace TagsCloudContainer.FileService.FileParsers;
 
 public class DocsFileParser : IFileParser
 {
@@ -23,7 +23,7 @@ public class DocsFileParser : IFileParser
             .Descendants(WordNamespace + "t")
             .Select(t => t.Value)
             .Where(t => !string.IsNullOrWhiteSpace(t))
-            .SelectMany(text => text.Split([' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
+            .SelectMany(text => text.Split(new char[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
             .ToArray();
     }
 }

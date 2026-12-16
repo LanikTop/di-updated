@@ -1,7 +1,6 @@
 ﻿using FluentAssertions;
-using TagsCloudContainer;
 using TagsCloudContainer.Models;
-using TagsCloudContainer.Services;
+using TagsCloudContainer.TagCloudService;
 
 namespace TagsCloudContainerTests.TagCloudServiceTests;
 

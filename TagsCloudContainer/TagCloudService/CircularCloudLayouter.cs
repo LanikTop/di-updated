@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
-using TagsCloudContainer.Abstractions;
+using TagsCloudContainer.TagCloudService.Abstractions;
 
-namespace TagsCloudContainer;
+namespace TagsCloudContainer.TagCloudService;
 
 public class CircularCloudLayouter : ICircularCloudLayouter
 {
@@ -61,13 +61,6 @@ public class CircularCloudLayouter : ICircularCloudLayouter
             cloudRectangles.Add(candidate);
             return candidate;
         }
-    }
-
-    public CircularCloudLayouter WithRectangle(Size rectangleSize)
-    {
-        CheckRectangleSize(rectangleSize);
-        PutNextRectangle(rectangleSize);
-        return this;
     }
 
     private static Rectangle CreateRectangleWithCenter(Point center, Size size)

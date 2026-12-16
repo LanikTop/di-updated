@@ -2,6 +2,7 @@
 using System.CommandLine.Parsing;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.Globalization;
 using System.Runtime.Versioning;
 using TagsCloudConsoleVisualizator;
 using TagsCloudContainer;
@@ -12,6 +13,8 @@ class Program
 {
     static int Main(string[] args)
     {
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
         var root = CreateRootCommand();
         return root.Parse(args).Invoke();
     }

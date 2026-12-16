@@ -1,3 +1,0 @@
-﻿namespace TagsCloudDesktopVisualizator.Controller.Abstractions;
-
-public interface ITagCloudController;
